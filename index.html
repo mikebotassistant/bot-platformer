@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bot no Baile</title>
+<meta name="description" content="Skate across the rooftops of Rio with Bot, a velociraptor AI assistant, and make it to the baile before the beat drops.">
+<meta name="theme-color" content="#1b1026">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1026'/%3E%3Cpath d='M4 17q3 4 6 4h12q3 0 6-4' fill='none' stroke='%23ff3f9d' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='25' r='3' fill='%23ffe45c'/%3E%3Ccircle cx='21' cy='25' r='3' fill='%23ffe45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="start">
+<canvas id="game" aria-label="Bot no Baile game view" role="img"></canvas>
+
+<div id="hud">
+  <div class="stat"><span class="k">Score</span><b id="score">0</b></div>
+  <div class="stat"><span class="k">Lives</span><b id="lives">3</b></div>
+  <div class="stat" title="Every 4 wheels is an extra life"><span class="k">Wheels</span><b id="wheels">0/4</b></div>
+  <div class="stat" id="timebox"><span class="k">Time</span><b id="time">120</b></div>
+  <div id="turbo"><span class="k">Açaí turbo</span><i><u id="turbobar"></u></i></div>
+</div>
+
+<div id="tools">
+  <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute (M)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="on" d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg>
+  </button>
+  <button id="pause" type="button" aria-label="Pause" title="Pause (P)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<div id="touch" aria-hidden="true">
+  <div id="pad"><span data-dir="left"><svg viewBox="0 0 24 24"><path d="M15 4l-9 8 9 8z"/></svg></span><span data-dir="right"><svg viewBox="0 0 24 24"><path d="M9 4l9 8-9 8z"/></svg></span></div>
+  <div id="jump"><svg viewBox="0 0 24 24"><path d="M12 4l9 10h-5v6H8v-6H3z"/></svg></div>
+</div>
+
+<main id="screens">
+  <section class="panel" id="s-start" aria-labelledby="title">
+    <canvas id="portrait" width="520" height="560" role="img" aria-label="Bot, a velociraptor in a black hoodie and flat-brim cap, on a pink skateboard"></canvas>
+    <div class="copy">
+      <h1 id="title"><span>Bot</span> no Baile</h1>
+      <p class="lead">Skate from the beach to the top of the hill. Reach the baile before time runs out.</p>
+      <ul class="loot">
+        <li><canvas data-item="note" width="96" height="96"></canvas><span><b>Music notes</b>Chain them for a multiplier</span></li>
+        <li><canvas data-item="wheel" width="96" height="96"></canvas><span><b>Skate wheels</b>Every 4 is an extra life</span></li>
+        <li><canvas data-item="acai" width="96" height="96"></canvas><span><b>Açaí bowls</b>6 seconds of unstoppable turbo</span></li>
+      </ul>
+      <button class="go" type="button" data-act="play">Start skating</button>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to ride, <kbd>Space</kbd> to jump, again in the air to kickflip</p>
+      <p class="best" hidden>Best score <b></b></p>
+    </div>
+  </section>
+
+  <section class="panel small" id="s-pause" aria-labelledby="h-pause">
+    <h2 id="h-pause">Paused</h2>
+    <button class="go" type="button" data-act="resume">Keep skating</button>
+    <button class="alt" type="button" data-act="play">Restart</button>
+  </section>
+
+  <section class="panel small" id="s-end" aria-labelledby="h-end">
+    <h2 id="h-end"></h2>
+    <p class="lead" id="endmsg"></p>
+    <dl id="tally"></dl>
+    <button class="go" type="button" data-act="play">Skate again</button>
+    <p class="best" hidden>Best score <b></b></p>
+  </section>
+</main>
+<noscript><p class="noscript">Bot no Baile needs JavaScript to run.</p></noscript>
+
+<script src="js/sim.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
