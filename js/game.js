@@ -148,14 +148,34 @@
   window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touchMode(true); }, true);
   window.addEventListener('contextmenu', e => { if (screen === 'play') e.preventDefault(); });
 
-  // Block browser zoom and page bounce. Pointer events still fire after these
-  // preventDefault calls; real buttons are left alone so their clicks work.
+  // Block browser zoom, scroll and bounce across the whole document, menus included.
+  // Pointer events still fire after these preventDefault calls.
   const block = e => { if (e.cancelable) e.preventDefault(); };
   const active = { passive: false };
+  const menus = $('screens');
+  let dragY = null, startX = 0, startY = 0, moved = false, lastTap = -1e9;
+
   for (const el of [canvas, $('touch')]) el.addEventListener('touchstart', block, active);
+  document.addEventListener('touchstart', e => {
+    const f = e.changedTouches[0];
+    startX = f.clientX; startY = f.clientY; moved = false;
+    dragY = e.touches.length === 1 && menus.contains(e.target) ? f.clientY : null;
+  }, active);
   document.addEventListener('touchmove', e => {
-    const menu = screen !== 'play' && e.target.closest && e.target.closest('#screens');
-    if (e.touches.length > 1 || !menu) block(e);      // menus may still scroll with one finger
+    block(e);
+    const f = e.changedTouches[0];
+    if (Math.hypot(f.clientX - startX, f.clientY - startY) > 10) moved = true;
+    if (dragY !== null && e.touches.length === 1 && moved) {   // menus taller than the screen: scroll by hand
+      menus.scrollTop += dragY - f.clientY; dragY = f.clientY;
+    }
+  }, active);
+  document.addEventListener('touchend', e => {
+    const quick = e.timeStamp - lastTap < 400;
+    lastTap = e.timeStamp; dragY = null;
+    if (!quick || !e.cancelable) return;
+    e.preventDefault();                     // second tap of a double tap: no zoom...
+    const btn = e.target.closest && e.target.closest('button');
+    if (btn && !moved) btn.click();         // ...but the button press it cancelled still counts
   }, active);
   for (const type of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) {
     document.addEventListener(type, block, active);   // gesture* is Safari's pinch

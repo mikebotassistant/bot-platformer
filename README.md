@@ -54,4 +54,6 @@ Subwoofers launch you into the air, and you can still kickflip after a launch.
 | `js/art.js` | Bot, backgrounds, platforms, items and obstacles |
 | `js/game.js` | Game loop, camera, input and screens |
 
+When you change a CSS or JS file, also change the `?v=` value on every link in `index.html`. Otherwise phones may keep using the old copy for a while.
+
 To change the level, edit the `blocks`, `hazards` and `items` lists at the top of `js/sim.js`.
