@@ -148,6 +148,19 @@
   window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') touchMode(true); }, true);
   window.addEventListener('contextmenu', e => { if (screen === 'play') e.preventDefault(); });
 
+  // Block browser zoom and page bounce. Pointer events still fire after these
+  // preventDefault calls; real buttons are left alone so their clicks work.
+  const block = e => { if (e.cancelable) e.preventDefault(); };
+  const active = { passive: false };
+  for (const el of [canvas, $('touch')]) el.addEventListener('touchstart', block, active);
+  document.addEventListener('touchmove', e => {
+    const menu = screen !== 'play' && e.target.closest && e.target.closest('#screens');
+    if (e.touches.length > 1 || !menu) block(e);      // menus may still scroll with one finger
+  }, active);
+  for (const type of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) {
+    document.addEventListener(type, block, active);   // gesture* is Safari's pinch
+  }
+
   /* ---------- screens ---------- */
 
   function show(name) {
